@@ -1,0 +1,100 @@
+/* ─── GupSup Design Tokens ─────────────────────────────────────────────── */
+:root {
+  --primary:        #8A0303;
+  --primary-dark:   #660000;
+  --primary-light:  #C1121F;
+  --primary-glow:   rgba(138, 3, 3, 0.12);
+  --primary-glow2:  rgba(138, 3, 3, 0.22);
+
+  /* Surfaces (Light) */
+  --bg:             #F0F2F5;
+  --surface:        #FFFFFF;
+  --surface-2:      #F5F6F7;
+  --border:         #E4E6EB;
+  --text:           #212529;
+  --text-2:         #65676B;
+  --text-on-brand:  #FFFFFF;
+
+  /* Bubbles */
+  --bubble-out-bg:  #8A0303;
+  --bubble-out-txt: #FFFFFF;
+  --bubble-in-bg:   #FFFFFF;
+  --bubble-in-txt:  #212529;
+
+  /* Accents */
+  --online:         #22c55e;
+  --unread:         #25d366;
+
+  /* Geometry */
+  --radius:      12px;
+  --radius-sm:   8px;
+  --radius-pill: 24px;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:   0 2px 8px rgba(0,0,0,.12);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,.18);
+
+  font: 15px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+/* ─── Dark mode ───────────────────────────────────────────────────────── */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg:           #111B21;
+  --surface:      #1F2C34;
+  --surface-2:    #2A3942;
+  --border:       #2A3942;
+  --text:         #E9EDEF;
+  --text-2:       #8696A0;
+
+  --bubble-out-bg:  #8A0303;
+  --bubble-out-txt: #FFFFFF;
+  --bubble-in-bg:   #202C33;
+  --bubble-in-txt:  #E9EDEF;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.3);
+  --shadow-md:  0 2px 8px rgba(0,0,0,.4);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,.6);
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  line-height: 1;
+}
+button:disabled { cursor: not-allowed; opacity: .45; }
+
+input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color .15s;
+}
+input:focus, textarea:focus { border-color: var(--primary); }
